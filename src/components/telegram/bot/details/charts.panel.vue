@@ -125,40 +125,48 @@ export default {
                 am5 = cmp.am5;
 
             // chart
-            const chart = root.container.children.push( am5xy.XYChart.new( root, {
-                "layout": root.verticalLayout,
-                "panX": true,
-                "pinchZoomX": true,
-                "wheelX": "panX",
-                "wheelY": "none",
-            } ) );
+            const chart = root.container.children.push(
+                am5xy.XYChart.new( root, {
+                    "layout": root.verticalLayout,
+                    "panX": true,
+                    "pinchZoomX": true,
+                    "wheelX": "panX",
+                    "wheelY": "none",
+                } )
+            );
 
             // title
-            chart.children.unshift( am5.Label.new( root, {
-                "text": l10n( "Total subscribed users" ),
-                "fontSize": 12,
-                "x": am5.percent( 50 ),
-                "centerX": am5.percent( 50 ),
-            } ) );
+            chart.children.unshift(
+                am5.Label.new( root, {
+                    "text": l10n( "Total subscribed users" ),
+                    "fontSize": 12,
+                    "x": am5.percent( 50 ),
+                    "centerX": am5.percent( 50 ),
+                } )
+            );
 
             // x axis
-            const xAxis = chart.xAxes.push( am5xy.DateAxis.new( root, {
-                "maxDeviation": 0,
-                "baseInterval": {
-                    "timeUnit": PERIODS[ this._period ].timeUnit,
-                    "count": 1,
-                },
-                "renderer": am5xy.AxisRendererX.new( root, {} ),
-                "tooltip": am5.Tooltip.new( root, {} ),
-            } ) );
+            const xAxis = chart.xAxes.push(
+                am5xy.DateAxis.new( root, {
+                    "maxDeviation": 0,
+                    "baseInterval": {
+                        "timeUnit": PERIODS[ this._period ].timeUnit,
+                        "count": 1,
+                    },
+                    "renderer": am5xy.AxisRendererX.new( root, {} ),
+                    "tooltip": am5.Tooltip.new( root, {} ),
+                } )
+            );
 
             // y axis 1
-            const yAxis1 = chart.yAxes.push( am5xy.ValueAxis.new( root, {
-                "renderer": am5xy.AxisRendererY.new( root, {} ),
-                "tooltip": am5.Tooltip.new( root, {} ),
-                "tooltipNumberFormat": {},
-                "numberFormat": {},
-            } ) );
+            const yAxis1 = chart.yAxes.push(
+                am5xy.ValueAxis.new( root, {
+                    "renderer": am5xy.AxisRendererY.new( root, {} ),
+                    "tooltip": am5.Tooltip.new( root, {} ),
+                    "tooltipNumberFormat": {},
+                    "numberFormat": {},
+                } )
+            );
 
             // data processor
             const dateProcessor = am5.DataProcessor.new( root, {
@@ -167,19 +175,21 @@ export default {
             } );
 
             // serie 1
-            const series1 = chart.series.push( am5xy.StepLineSeries.new( root, {
-                "name": l10n( "Total subscribed users" ),
-                xAxis,
-                "yAxis": yAxis1,
-                "valueXField": "date",
-                "valueYField": "total_subscribed_users",
-                "tooltip": am5.Tooltip.new( root, {
-                    "labelText": l10n( "Subscribed users" ) + ": {valueY.formatNumber()}",
-                } ),
-                "stroke": am5.color( "#00ff00" ),
-                "fill": am5.color( "#00ff00" ),
-                "connect": true,
-            } ) );
+            const series1 = chart.series.push(
+                am5xy.StepLineSeries.new( root, {
+                    "name": l10n( "Total subscribed users" ),
+                    xAxis,
+                    "yAxis": yAxis1,
+                    "valueXField": "date",
+                    "valueYField": "total_subscribed_users",
+                    "tooltip": am5.Tooltip.new( root, {
+                        "labelText": l10n( "Subscribed users" ) + ": {valueY.formatNumber()}",
+                    } ),
+                    "stroke": am5.color( "#00ff00" ),
+                    "fill": am5.color( "#00ff00" ),
+                    "connect": true,
+                } )
+            );
 
             // data processor
             series1.data.processor = dateProcessor;
@@ -191,19 +201,21 @@ export default {
             } );
 
             // serie 2
-            const series2 = chart.series.push( am5xy.StepLineSeries.new( root, {
-                "name": l10n( "Total unsubscribed users" ),
-                xAxis,
-                "yAxis": yAxis1,
-                "valueXField": "date",
-                "valueYField": "total_unsubscribed_users",
-                "tooltip": am5.Tooltip.new( root, {
-                    "labelText": l10n( "Unsubscribed users" ) + ": {valueY.formatNumber()}",
-                } ),
-                "stroke": am5.color( "#ff0000" ),
-                "fill": am5.color( "#ff0000" ),
-                "connect": true,
-            } ) );
+            const series2 = chart.series.push(
+                am5xy.StepLineSeries.new( root, {
+                    "name": l10n( "Total unsubscribed users" ),
+                    xAxis,
+                    "yAxis": yAxis1,
+                    "valueXField": "date",
+                    "valueYField": "total_unsubscribed_users",
+                    "tooltip": am5.Tooltip.new( root, {
+                        "labelText": l10n( "Unsubscribed users" ) + ": {valueY.formatNumber()}",
+                    } ),
+                    "stroke": am5.color( "#ff0000" ),
+                    "fill": am5.color( "#ff0000" ),
+                    "connect": true,
+                } )
+            );
 
             // data processor
             series2.data.processor = dateProcessor;
@@ -231,10 +243,12 @@ export default {
             );
 
             // legend
-            const legend = chart.children.push( am5.Legend.new( root, {
-                "centerX": am5.p50,
-                "x": am5.p50,
-            } ) );
+            const legend = chart.children.push(
+                am5.Legend.new( root, {
+                    "centerX": am5.p50,
+                    "x": am5.p50,
+                } )
+            );
 
             legend.data.setAll( chart.series.values );
         },
@@ -244,40 +258,48 @@ export default {
                 am5 = cmp.am5;
 
             // chart
-            const chart = root.container.children.push( am5xy.XYChart.new( root, {
-                "layout": root.verticalLayout,
-                "panX": true,
-                "pinchZoomX": true,
-                "wheelX": "panX",
-                "wheelY": "none",
-            } ) );
+            const chart = root.container.children.push(
+                am5xy.XYChart.new( root, {
+                    "layout": root.verticalLayout,
+                    "panX": true,
+                    "pinchZoomX": true,
+                    "wheelX": "panX",
+                    "wheelY": "none",
+                } )
+            );
 
             // title
-            chart.children.unshift( am5.Label.new( root, {
-                "text": l10n( "Subscribed users" ),
-                "fontSize": 12,
-                "x": am5.percent( 50 ),
-                "centerX": am5.percent( 50 ),
-            } ) );
+            chart.children.unshift(
+                am5.Label.new( root, {
+                    "text": l10n( "Subscribed users" ),
+                    "fontSize": 12,
+                    "x": am5.percent( 50 ),
+                    "centerX": am5.percent( 50 ),
+                } )
+            );
 
             // x axis
-            const xAxis = chart.xAxes.push( am5xy.DateAxis.new( root, {
-                "maxDeviation": 0,
-                "baseInterval": {
-                    "timeUnit": PERIODS[ this._period ].timeUnit,
-                    "count": 1,
-                },
-                "renderer": am5xy.AxisRendererX.new( root, {} ),
-                "tooltip": am5.Tooltip.new( root, {} ),
-            } ) );
+            const xAxis = chart.xAxes.push(
+                am5xy.DateAxis.new( root, {
+                    "maxDeviation": 0,
+                    "baseInterval": {
+                        "timeUnit": PERIODS[ this._period ].timeUnit,
+                        "count": 1,
+                    },
+                    "renderer": am5xy.AxisRendererX.new( root, {} ),
+                    "tooltip": am5.Tooltip.new( root, {} ),
+                } )
+            );
 
             // y axis 1
-            const yAxis1 = chart.yAxes.push( am5xy.ValueAxis.new( root, {
-                "renderer": am5xy.AxisRendererY.new( root, {} ),
-                "tooltip": am5.Tooltip.new( root, {} ),
-                "tooltipNumberFormat": {},
-                "numberFormat": {},
-            } ) );
+            const yAxis1 = chart.yAxes.push(
+                am5xy.ValueAxis.new( root, {
+                    "renderer": am5xy.AxisRendererY.new( root, {} ),
+                    "tooltip": am5.Tooltip.new( root, {} ),
+                    "tooltipNumberFormat": {},
+                    "numberFormat": {},
+                } )
+            );
 
             // data processor
             const dateProcessor = am5.DataProcessor.new( root, {
@@ -286,19 +308,21 @@ export default {
             } );
 
             // serie 1
-            const series1 = chart.series.push( am5xy.ColumnSeries.new( root, {
-                "name": l10n( "Subscribed users" ),
-                xAxis,
-                "yAxis": yAxis1,
-                "valueXField": "date",
-                "valueYField": "total_subscribed_users_delta",
-                "tooltip": am5.Tooltip.new( root, {
-                    "labelText": l10n( "Subscribed users" ) + ": {valueY.formatNumber()}",
-                } ),
-                "stroke": am5.color( "#00ff00" ),
-                "fill": am5.color( "#00ff00" ),
-                "connect": false,
-            } ) );
+            const series1 = chart.series.push(
+                am5xy.ColumnSeries.new( root, {
+                    "name": l10n( "Subscribed users" ),
+                    xAxis,
+                    "yAxis": yAxis1,
+                    "valueXField": "date",
+                    "valueYField": "total_subscribed_users_delta",
+                    "tooltip": am5.Tooltip.new( root, {
+                        "labelText": l10n( "Subscribed users" ) + ": {valueY.formatNumber()}",
+                    } ),
+                    "stroke": am5.color( "#00ff00" ),
+                    "fill": am5.color( "#00ff00" ),
+                    "connect": false,
+                } )
+            );
 
             // data processor
             series1.data.processor = dateProcessor;
@@ -310,19 +334,21 @@ export default {
             // } );
 
             // serie 2
-            const series2 = chart.series.push( am5xy.ColumnSeries.new( root, {
-                "name": l10n( "Unsubscribed users" ),
-                xAxis,
-                "yAxis": yAxis1,
-                "valueXField": "date",
-                "valueYField": "total_unsubscribed_users_delta",
-                "tooltip": am5.Tooltip.new( root, {
-                    "labelText": l10n( "Unsubscribed users" ) + ": {valueY.formatNumber()}",
-                } ),
-                "stroke": am5.color( "#ff0000" ),
-                "fill": am5.color( "#ff0000" ),
-                "connect": false,
-            } ) );
+            const series2 = chart.series.push(
+                am5xy.ColumnSeries.new( root, {
+                    "name": l10n( "Unsubscribed users" ),
+                    xAxis,
+                    "yAxis": yAxis1,
+                    "valueXField": "date",
+                    "valueYField": "total_unsubscribed_users_delta",
+                    "tooltip": am5.Tooltip.new( root, {
+                        "labelText": l10n( "Unsubscribed users" ) + ": {valueY.formatNumber()}",
+                    } ),
+                    "stroke": am5.color( "#ff0000" ),
+                    "fill": am5.color( "#ff0000" ),
+                    "connect": false,
+                } )
+            );
 
             // // data processor
             series2.data.processor = dateProcessor;
@@ -350,10 +376,12 @@ export default {
             );
 
             // legend
-            const legend = chart.children.push( am5.Legend.new( root, {
-                "centerX": am5.p50,
-                "x": am5.p50,
-            } ) );
+            const legend = chart.children.push(
+                am5.Legend.new( root, {
+                    "centerX": am5.p50,
+                    "x": am5.p50,
+                } )
+            );
 
             legend.data.setAll( chart.series.values );
         },

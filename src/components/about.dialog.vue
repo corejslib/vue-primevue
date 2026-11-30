@@ -28,14 +28,16 @@ export default {
 
     "methods": {
         _copy () {
-            this.$utils.copyToClipboard( JSON.stringify(
-                {
-                    "backend": this.$app.settings.backendId,
-                    "frontend": this.$app.settings.frontendId,
-                },
-                null,
-                4
-            ) );
+            this.$utils.copyToClipboard(
+                JSON.stringify(
+                    {
+                        "backend": this.$app.settings.backendId,
+                        "frontend": this.$app.settings.frontendId,
+                    },
+                    null,
+                    4
+                )
+            );
 
             this.$toast( l10n( "Version info copied" ) );
         },
