@@ -1,5 +1,17 @@
 # Changelog
 
+### v0.1.9 (2026-12-26)
+
+**New features**:
+
+- \[MINOR] feat: add PrimeVue component auto-resolution (● [07065e8](https://github.com/corejslib/vue-primevue/commit/07065e8); 👬 zdm)
+
+**Other changes**:
+
+- build(deps): add component auto-import dependencies (● [087788b](https://github.com/corejslib/vue-primevue/commit/087788b); 👬 zdm)
+
+Compare with the previous release: [v0.1.8...v0.1.9](https://github.com/corejslib/vue-primevue/compare/v0.1.8...v0.1.9)
+
 ### v0.1.8 (2026-12-26)
 
 **New features**:
