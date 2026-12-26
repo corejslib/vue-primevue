@@ -1,5 +1,7 @@
 import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
+import { PrimeVueResolver } from "@primevue/auto-import-resolver";
+import Components from "unplugin-vue-components/webpack";
 
 const resolveDirectory = specifier => fileURLToPath( new URL( ".", import.meta.resolve( specifier ) ) );
 
@@ -50,6 +52,12 @@ export default class extends WebpackComponent {
             "priority": -9,
             "chunks": "all",
         };
+
+        config.plugins.push(
+            Components( {
+                "resolvers": [ PrimeVueResolver() ],
+            } )
+        );
 
         return config;
     }
