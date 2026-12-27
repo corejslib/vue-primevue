@@ -1,5 +1,21 @@
 # Changelog
 
+### v0.1.12 (2026-12-27)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: remove unused fontawesome stylesheet import (● [163dd2a](https://github.com/corejslib/vue-primevue/commit/163dd2a); 👬 zdm)
+
+- \[PATCH] refactor: simplify tailwindcss webpack loader configuration (● [9c14910](https://github.com/corejslib/vue-primevue/commit/9c14910); 👬 zdm)
+
+- \[PATCH] refactor: wrap Tailwind loader configuration (● [4e4d117](https://github.com/corejslib/vue-primevue/commit/4e4d117); 👬 zdm)
+
+**Other changes**:
+
+- build(deps): replace froala and fontawesome dependencies with vue texteditor (● [bdfc24b](https://github.com/corejslib/vue-primevue/commit/bdfc24b); 👬 zdm)
+
+Compare with the previous release: [v0.1.11...v0.1.12](https://github.com/corejslib/vue-primevue/compare/v0.1.11...v0.1.12)
+
 ### v0.1.11 (2026-12-27)
 
 **New features**:
