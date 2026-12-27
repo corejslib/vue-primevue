@@ -27,7 +27,16 @@ export default class extends WebpackComponent {
             ...super.webpackCssRules,
         };
 
-        rules.use = [ ...rules.use, TailwindLoader ];
+        rules.use = [
+            ...rules.use,
+            {
+                "loader": TailwindLoader,
+
+                // "options": {
+                //     "optimize": true, // or { minify: true }
+                // },
+            },
+        ];
 
         return rules;
     }
