@@ -1,5 +1,21 @@
 # Changelog
 
+### v0.1.11 (2026-12-27)
+
+**New features**:
+
+- \[MINOR] feat: add tailwind css integration (● [5136d84](https://github.com/corejslib/vue-primevue/commit/5136d84); 👬 zdm)
+
+- \[MINOR] feat: add tailwind CSS support to webpack components (● [2ff5dcc](https://github.com/corejslib/vue-primevue/commit/2ff5dcc); 👬 zdm)
+
+- \[MINOR] feat: redesign 404 not found page (● [272cbd8](https://github.com/corejslib/vue-primevue/commit/272cbd8); 👬 zdm)
+
+**Other changes**:
+
+- build(deps): add tailwindcss webpack integration dependency (● [66069df](https://github.com/corejslib/vue-primevue/commit/66069df); 👬 zdm)
+
+Compare with the previous release: [v0.1.10...v0.1.11](https://github.com/corejslib/vue-primevue/compare/v0.1.10...v0.1.11)
+
 ### v0.1.10 (2026-12-27)
 
 **Other changes**:
