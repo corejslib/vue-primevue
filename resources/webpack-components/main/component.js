@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
 import { PrimeVueResolver } from "@primevue/auto-import-resolver";
+import TailwindLoader from "@tailwindcss/webpack";
 import Components from "unplugin-vue-components/webpack";
 
 const resolveDirectory = specifier => fileURLToPath( new URL( ".", import.meta.resolve( specifier ) ) );
@@ -19,6 +20,16 @@ export default class extends WebpackComponent {
             "#vue": "@corejslib/vue-primevue",
             "#primelocale": resolveDirectory( "primelocale/js/en.js" ),
         };
+    }
+
+    get webpackCssRules () {
+        const rules = {
+            ...super.webpackCssRules,
+        };
+
+        rules.use = [ ...rules.use, TailwindLoader ];
+
+        return rules;
     }
 
     // protected
