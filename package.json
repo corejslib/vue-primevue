@@ -46,6 +46,7 @@
         "@primeuix/themes": "^3.1.1",
         "@primevue/auto-import-resolver": "^5.0.6",
         "@primevue/forms": "^5.0.6",
+        "@tailwindcss/webpack": "^4.3.5",
         "froala-editor": "^5.0.0",
         "pdfjs-dist": "^6.0.0",
         "primeicons": "^8.0.0",
