@@ -1,5 +1,27 @@
 # Changelog
 
+### v0.1.13 (2026-12-27)
+
+**Bug fixes**:
+
+- \[PATCH] fix: exclude the all locale module from webpack chunks (● [448e17c](https://github.com/corejslib/vue-primevue/commit/448e17c); 👬 zdm)
+
+- \[PATCH] fix: fix webpack config (● [b6e1852](https://github.com/corejslib/vue-primevue/commit/b6e1852); 👬 zdm)
+
+- \[PATCH] fix: resolve tailwind css webpack rule path (● [d5ae1cb](https://github.com/corejslib/vue-primevue/commit/d5ae1cb); 👬 zdm)
+
+- \[PATCH] fix: resolve tailwind imports from symlinked packages (● [8a1e58a](https://github.com/corejslib/vue-primevue/commit/8a1e58a); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: use instance open dialog method (● [464922f](https://github.com/corejslib/vue-primevue/commit/464922f); 👬 zdm)
+
+**Other changes**:
+
+- chore: add Tailwind source path (● [1757ced](https://github.com/corejslib/vue-primevue/commit/1757ced); 👬 zdm)
+
+Compare with the previous release: [v0.1.12...v0.1.13](https://github.com/corejslib/vue-primevue/compare/v0.1.12...v0.1.13)
+
 ### v0.1.12 (2026-12-27)
 
 **Code refactoring**:
