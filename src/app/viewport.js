@@ -64,7 +64,7 @@ export default class PrimeVueViewport extends VueViewport {
 
     async #loadLocale ( language ) {
         try {
-            const locale = await import( /* webpackChunkName: "primevue/locales/[request]" */ `#primelocale/${ language }.js` );
+            const locale = await import( /* webpackChunkName: "primevue/locales/[request]", webpackExclude: /\ball\.js$/v */ `#primelocale/${ language }.js` );
 
             return locale[ language ];
         }
