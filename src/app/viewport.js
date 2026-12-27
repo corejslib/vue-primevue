@@ -1,4 +1,3 @@
-import "@fortawesome/fontawesome-free/css/all.min.css";
 import "#src/assets/tailwind.css";
 import VueViewport from "@corejslib/vue/app/viewport";
 import { updatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset } from "@primeuix/themes";
