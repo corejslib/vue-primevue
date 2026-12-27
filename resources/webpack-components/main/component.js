@@ -22,25 +22,6 @@ export default class extends WebpackComponent {
         };
     }
 
-    get webpackCssRules () {
-
-        // tailwind resolves imports from the real path of symlinked packages
-        process.env.NODE_PATH = path.join( this.context, "node_modules" );
-
-        const rules = {
-            ...super.webpackCssRules,
-        };
-
-        rules.use = [
-
-            //
-            ...rules.use,
-            fileURLToPath( import.meta.resolve( "@tailwindcss/webpack" ) ),
-        ];
-
-        return rules;
-    }
-
     // protected
     _buildWebpackConfig () {
         const config = super._buildWebpackConfig();
@@ -80,5 +61,24 @@ export default class extends WebpackComponent {
         );
 
         return config;
+    }
+
+    _getCssLoaders () {
+
+        // tailwind resolves imports from the real path of symlinked packages
+        process.env.NODE_PATH = path.join( this.context, "node_modules" );
+
+        const rules = {
+            ...super._getCssLoaders(),
+        };
+
+        rules.use = [
+
+            //
+            ...rules.use,
+            fileURLToPath( import.meta.resolve( "@tailwindcss/webpack" ) ),
+        ];
+
+        return rules;
     }
 }
