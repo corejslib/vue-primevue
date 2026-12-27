@@ -1,3 +1,4 @@
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
 import { PrimeVueResolver } from "@primevue/auto-import-resolver";
@@ -22,6 +23,10 @@ export default class extends WebpackComponent {
     }
 
     get webpackCssRules () {
+
+        // tailwind resolves imports from the real path of symlinked packages
+        process.env.NODE_PATH = path.join( this.context, "node_modules" );
+
         const rules = {
             ...super.webpackCssRules,
         };
