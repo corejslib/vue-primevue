@@ -1,7 +1,6 @@
 import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
 import { PrimeVueResolver } from "@primevue/auto-import-resolver";
-import TailwindCss from "@tailwindcss/webpack";
 import Components from "unplugin-vue-components/webpack";
 
 const resolveDirectory = specifier => fileURLToPath( new URL( ".", import.meta.resolve( specifier ) ) );
@@ -27,7 +26,7 @@ export default class extends WebpackComponent {
             ...super.webpackCssRules,
         };
 
-        rules.use = [ ...rules.use, TailwindCss ];
+        rules.use = [ ...rules.use, fileURLToPath( import.meta.resolve( "@tailwindcss/webpack" ) ) ];
 
         return rules;
     }
