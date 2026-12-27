@@ -3,7 +3,6 @@
 </template>
 
 <script>
-import { openDialog } from "#src/utils";
 
 // import ResetPasswordDialog from "#src/components/reset-password.dialog";
 
@@ -13,7 +12,7 @@ var ResetPasswordDialog = null;
 export default {
     async mounted () {
         if ( ResetPasswordDialog ) {
-            await openDialog( ResetPasswordDialog, { "header": l10n( "Reset password" ) } );
+            await this.$openDialog( ResetPasswordDialog, { "header": l10n( "Reset password" ) } );
         }
 
         this.$router.replace( "/" );

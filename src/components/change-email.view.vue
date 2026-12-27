@@ -3,7 +3,6 @@
 </template>
 
 <script>
-import { openDialog } from "#src/utils";
 
 // import AuthorizationDialog from "#src/components/authorization.dialog";
 
@@ -15,7 +14,7 @@ export default {
         const token = [ this.$route.query.token ].flat()[ 0 ];
 
         if ( token && AuthorizationDialog ) {
-            await openDialog( AuthorizationDialog, {
+            await this.$openDialog( AuthorizationDialog, {
                 "header": l10n( "Change email" ),
                 "data": {
                     "emailHint": false,
