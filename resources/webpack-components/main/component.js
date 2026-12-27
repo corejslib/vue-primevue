@@ -31,7 +31,12 @@ export default class extends WebpackComponent {
             ...super.webpackCssRules,
         };
 
-        rules.use = [ ...rules.use, fileURLToPath( import.meta.resolve( "@tailwindcss/webpack" ) ) ];
+        rules.use = [
+
+            //
+            ...rules.use,
+            fileURLToPath( import.meta.resolve( "@tailwindcss/webpack" ) ),
+        ];
 
         return rules;
     }
