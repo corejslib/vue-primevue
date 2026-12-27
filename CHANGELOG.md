@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.10 (2026-12-27)
+
+**Other changes**:
+
+- build(deps): add @primevue/forms dependency (● [e699f90](https://github.com/corejslib/vue-primevue/commit/e699f90); 👬 zdm)
+
+Compare with the previous release: [v0.1.9...v0.1.10](https://github.com/corejslib/vue-primevue/compare/v0.1.9...v0.1.10)
+
 ### v0.1.9 (2026-12-26)
 
 **New features**:
