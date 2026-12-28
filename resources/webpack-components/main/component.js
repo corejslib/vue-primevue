@@ -2,7 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
 import { PrimeVueResolver } from "@primevue/auto-import-resolver";
-import ComponentsPlugin from "unplugin-vue-components/webpack";
+import PrimeVueComponentsPlugin from "unplugin-vue-components/webpack";
 
 const resolveDirectory = specifier => fileURLToPath( new URL( ".", import.meta.resolve( specifier ) ) );
 
@@ -26,39 +26,7 @@ export default class extends WebpackComponent {
     _buildWebpackConfig () {
         const config = super._buildWebpackConfig();
 
-        config.optimization.splitChunks.cacheGroups[ "froala-editor" ] = {
-            "name": "froala-editor",
-            "test": /froala-editor[\/\\]/v,
-            "priority": -9,
-            "chunks": "all",
-        };
-
-        config.optimization.splitChunks.cacheGroups[ "amcharts5" ] = {
-            "name": "amcharts5",
-            "test": /@amcharts[\/\\]amcharts5[\/\\]/v,
-            "priority": -9,
-            "chunks": "all",
-        };
-
-        config.optimization.splitChunks.cacheGroups[ "pdf" ] = {
-            "name": "pdf",
-            "test": /pdfjs-dist[\/\\]/v,
-            "priority": -9,
-            "chunks": "all",
-        };
-
-        config.optimization.splitChunks.cacheGroups[ "fontawesome" ] = {
-            "name": "fa",
-            "test": /@fortawesome[\/\\]/v,
-            "priority": -9,
-            "chunks": "all",
-        };
-
-        config.plugins.push(
-            ComponentsPlugin( {
-                "resolvers": [ PrimeVueResolver() ],
-            } )
-        );
+        config.plugins.push( this._getPrimeVueComponentsPlugin() );
 
         return config;
     }
@@ -80,5 +48,11 @@ export default class extends WebpackComponent {
         ];
 
         return rules;
+    }
+
+    _getPrimeVueComponentsPlugin () {
+        return PrimeVueComponentsPlugin( {
+            "resolvers": [ PrimeVueResolver() ],
+        } );
     }
 }
