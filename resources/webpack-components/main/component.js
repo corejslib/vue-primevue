@@ -35,13 +35,13 @@ export default class extends WebpackComponent {
         return config;
     }
 
-    _getCssLoaders () {
+    _getCssRule () {
 
         // tailwind resolves imports from the real path of symlinked packages
         process.env.NODE_PATH = path.join( this.context, "node_modules" );
 
         const rules = {
-            ...super._getCssLoaders(),
+            ...super._getCssRule(),
         };
 
         rules.use = [
