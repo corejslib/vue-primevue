@@ -56,7 +56,11 @@ export default class extends WebpackComponent {
 
     _getPrimeVueComponentsPlugin () {
         return PrimeVueComponentsPlugin( {
-            "resolvers": [ PrimeVueResolver() ],
+            "resolvers": [
+
+                //
+                PrimeVueResolver(),
+            ],
         } );
     }
 }
