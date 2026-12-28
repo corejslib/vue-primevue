@@ -40,18 +40,18 @@ export default class extends WebpackComponent {
         // tailwind resolves imports from the real path of symlinked packages
         process.env.NODE_PATH = path.join( this.context, "node_modules" );
 
-        const rules = {
+        const rule = {
             ...super._getCssRule(),
         };
 
-        rules.use = [
+        rule.use = [
 
             //
-            ...rules.use,
+            ...rule.use,
             fileURLToPath( import.meta.resolve( "@tailwindcss/webpack" ) ),
         ];
 
-        return rules;
+        return rule;
     }
 
     _getPrimeVueComponentsPlugin () {
