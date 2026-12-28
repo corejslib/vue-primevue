@@ -1,5 +1,15 @@
 # Changelog
 
+### v0.1.14 (2026-12-28)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: migrate webpack CSS rules to css loader method (● [87f2255](https://github.com/corejslib/vue-primevue/commit/87f2255); 👬 zdm)
+
+- \[PATCH] refactor: rename components webpack plugin import (● [bbaebe5](https://github.com/corejslib/vue-primevue/commit/bbaebe5); 👬 zdm)
+
+Compare with the previous release: [v0.1.13...v0.1.14](https://github.com/corejslib/vue-primevue/compare/v0.1.13...v0.1.14)
+
 ### v0.1.13 (2026-12-27)
 
 **Bug fixes**:
