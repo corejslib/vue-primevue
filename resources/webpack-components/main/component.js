@@ -26,7 +26,11 @@ export default class extends WebpackComponent {
     _buildWebpackConfig () {
         const config = super._buildWebpackConfig();
 
-        config.plugins.push( this._getPrimeVueComponentsPlugin() );
+        config.plugins.push(
+
+            //
+            this._getPrimeVueComponentsPlugin()
+        );
 
         return config;
     }
