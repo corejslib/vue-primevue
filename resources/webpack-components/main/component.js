@@ -23,8 +23,8 @@ export default class extends WebpackComponent {
     }
 
     // protected
-    _buildWebpackConfig () {
-        const config = super._buildWebpackConfig();
+    async _buildWebpackConfig () {
+        const config = await super._buildWebpackConfig();
 
         config.plugins.push(
 
