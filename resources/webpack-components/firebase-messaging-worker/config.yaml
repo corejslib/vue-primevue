@@ -1,4 +1,6 @@
-env:
+devServer: ~
+
+env: ~
 
 build: ~
 
