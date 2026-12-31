@@ -52,8 +52,7 @@
         "primelocale": "^2.9.1",
         "primevue": "^5.0.0",
         "tailwindcss": "^4.3.3",
-        "tailwindcss-primeui": "^0.6.1",
-        "unplugin-vue-components": "^32.1.0"
+        "tailwindcss-primeui": "^0.6.1"
     },
     "peerDependencies": {
         "@corejslib/vue": "^7.0.0"

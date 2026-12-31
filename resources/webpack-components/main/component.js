@@ -2,7 +2,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
 import { PrimeVueResolver } from "@primevue/auto-import-resolver";
-import VueComponentsPlugin from "unplugin-vue-components/webpack";
 
 const resolveDirectory = specifier => fileURLToPath( new URL( ".", import.meta.resolve( specifier ) ) );
 
@@ -69,18 +68,18 @@ export default class extends WebpackComponent {
         return rule;
     }
 
-    _getVueComponentsPlugin () {
-        return VueComponentsPlugin( this._getVueComponentsPluginOptions() );
-    }
-
     _getVueComponentsPluginOptions () {
-        return {
-            "resolvers": [
-                PrimeVueResolver(),
+        const options = super._getVueComponentsPluginOptions() ?? {};
 
-                // must follow PrimeVueResolver, because "InputIcon" also ends with "Icon"
-                primeIconsResolver,
-            ],
-        };
+        options.resolvers ??= [];
+
+        options.resolvers.push(
+            PrimeVueResolver(),
+
+            // must follow PrimeVueResolver, because "InputIcon" also ends with "Icon"
+            primeIconsResolver
+        );
+
+        return options;
     }
 }
