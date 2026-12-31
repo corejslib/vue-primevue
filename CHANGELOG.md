@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.16 (2026-12-31)
+
+**New features**:
+
+- \[MINOR] feat: add PrimeIcons resolver for Vue components (● [6d51570](https://github.com/corejslib/vue-primevue/commit/6d51570); 👬 zdm)
+
+Compare with the previous release: [v0.1.15...v0.1.16](https://github.com/corejslib/vue-primevue/compare/v0.1.15...v0.1.16)
+
 ### v0.1.15 (2026-12-31)
 
 **Bug fixes**:
