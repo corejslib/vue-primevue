@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.15 (2026-12-31)
+
+**Bug fixes**:
+
+- \[PATCH] fix: fix webpack config (● [2763d5e](https://github.com/corejslib/vue-primevue/commit/2763d5e), [103e22d](https://github.com/corejslib/vue-primevue/commit/103e22d), [049ad42](https://github.com/corejslib/vue-primevue/commit/049ad42), [7084f38](https://github.com/corejslib/vue-primevue/commit/7084f38), [27688c5](https://github.com/corejslib/vue-primevue/commit/27688c5), and more...; 👬 zdm)
+
+Compare with the previous release: [v0.1.14...v0.1.15](https://github.com/corejslib/vue-primevue/compare/v0.1.14...v0.1.15)
+
 ### v0.1.14 (2026-12-28)
 
 **Code refactoring**:
