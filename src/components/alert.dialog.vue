@@ -1,8 +1,7 @@
 <template>
     <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
         <div style="display: flex; align-items: flex-start; gap: 1rem">
-            <InfoIcon/>
-            <i v-if="iconCls" :class="iconCls" style="font-size: 1.75rem"/>
+            <component :is="icon" v-if="icon" style="flex-shrink: 0; width: 2rem; height: 2rem"/>
 
             <div style="flex: 1; white-space: pre-line">
                 {{ message }}
@@ -10,12 +9,14 @@
         </div>
 
         <template #footer>
-            <Button autofocus :label="okText" @click="close"/>
+            <Button autofocus class="min-w-30" :label="okText" @click="close"/>
         </template>
     </Dialog>
 </template>
 
 <script>
+import ExclamationTriangleIcon from "@primeicons/vue/exclamation-triangle";
+
 export default {
     "props": {
         "title": {
@@ -30,9 +31,9 @@ export default {
             "type": String,
             "default": "",
         },
-        "iconCls": {
-            "type": String,
-            "default": "fa-solid fa-triangle-exclamation",
+        "icon": {
+            "type": [ Object, Function ],
+            "default": () => ExclamationTriangleIcon,
         },
         "okText": {
             "type": String,
