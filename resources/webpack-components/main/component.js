@@ -2,9 +2,24 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import WebpackComponent from "@corejslib/vue/webpack-components/main";
 import { PrimeVueResolver } from "@primevue/auto-import-resolver";
-import PrimeVueComponentsPlugin from "unplugin-vue-components/webpack";
+import VueComponentsPlugin from "unplugin-vue-components/webpack";
 
 const resolveDirectory = specifier => fileURLToPath( new URL( ".", import.meta.resolve( specifier ) ) );
+
+const primeIconsResolver = name => {
+    if ( !name.endsWith( "Icon" ) ) return;
+
+    const iconName = name
+        .slice( 0, -4 )
+        .replaceAll( /(?<=[\da-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=[a-z])(?=\d)/gv, "-" )
+        .toLowerCase();
+
+    return {
+        "name": "default",
+        "as": name,
+        "from": `@primeicons/vue/${ iconName }`,
+    };
+};
 
 export default class extends WebpackComponent {
 
@@ -29,7 +44,7 @@ export default class extends WebpackComponent {
         config.plugins.push(
 
             //
-            this._getPrimeVueComponentsPlugin()
+            this._getVueComponentsPlugin()
         );
 
         return config;
@@ -54,13 +69,18 @@ export default class extends WebpackComponent {
         return rule;
     }
 
-    _getPrimeVueComponentsPlugin () {
-        return PrimeVueComponentsPlugin( {
-            "resolvers": [
+    _getVueComponentsPlugin () {
+        return VueComponentsPlugin( this._getVueComponentsPluginOptions() );
+    }
 
-                //
+    _getVueComponentsPluginOptions () {
+        return {
+            "resolvers": [
                 PrimeVueResolver(),
+
+                // must follow PrimeVueResolver, because "InputIcon" also ends with "Icon"
+                primeIconsResolver,
             ],
-        } );
+        };
     }
 }
