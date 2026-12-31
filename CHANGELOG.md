@@ -1,5 +1,13 @@
 # Changelog
 
+### v0.1.17 (2026-12-31)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: delegate vue components plugin configuration to base class (● [de1550d](https://github.com/corejslib/vue-primevue/commit/de1550d); 👬 zdm)
+
+Compare with the previous release: [v0.1.16...v0.1.17](https://github.com/corejslib/vue-primevue/compare/v0.1.16...v0.1.17)
+
 ### v0.1.16 (2026-12-31)
 
 **New features**:
