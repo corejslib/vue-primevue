@@ -1,6 +1,7 @@
 <template>
     <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
         <div style="display: flex; align-items: flex-start; gap: 1rem">
+            <InfoIcon/>
             <i v-if="iconCls" :class="iconCls" style="font-size: 1.75rem"/>
 
             <div style="flex: 1; white-space: pre-line">
@@ -15,12 +16,7 @@
 </template>
 
 <script>
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-
 export default {
-    "components": { Button, Dialog },
-
     "props": {
         "title": {
             "type": String,

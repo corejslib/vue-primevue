@@ -6,7 +6,10 @@
         <p class="not-found__message">
             {{ l10n("Page not found") }}
         </p>
-        <Button icon="fa-solid fa-file" label="Homepage" @click="gotoHomepage"/>
+        <Button @click="gotoHomepage">
+            <HomeIcon/>
+            {{ l10n("Homepage") }}
+        </button>
     </div>
 </template>
 

@@ -15,12 +15,7 @@
 </template>
 
 <script>
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-
 export default {
-    "components": { Button, Dialog },
-
     "props": {
         "title": {
             "type": String,
