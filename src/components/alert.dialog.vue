@@ -1,9 +1,9 @@
 <template>
     <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
-        <div style="display: flex; align-items: flex-start; gap: 1rem">
-            <component :is="icon" v-if="icon" style="flex-shrink: 0; width: 2rem; height: 2rem"/>
+        <div class="flex gap-4 items-start">
+            <component :is="icon" v-if="icon" class="shrink-0 size-12!"/>
 
-            <div style="flex: 1; white-space: pre-line">
+            <div class="flex-1 whitespace-pre-line">
                 {{ message }}
             </div>
         </div>
