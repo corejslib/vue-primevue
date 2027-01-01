@@ -5,21 +5,15 @@
         <InputText v-model="value" autofocus fluid style="margin-top: 12px" @keydown.enter="close(value)"/>
 
         <template #footer>
-            <Button :label="cancelText" severity="secondary" @click="close(null)"/>
+            <Button class="min-w-30" :label="cancelText" severity="secondary" @click="close(null)"/>
 
-            <Button :label="okText" @click="close(value)"/>
+            <Button class="min-w-30" :label="okText" @click="close(value)"/>
         </template>
     </Dialog>
 </template>
 
 <script>
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-import InputText from "primevue/inputtext";
-
 export default {
-    "components": { Button, Dialog, InputText },
-
     "props": {
         "title": {
             "type": String,

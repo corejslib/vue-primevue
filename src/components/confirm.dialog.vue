@@ -1,20 +1,24 @@
 <template>
     <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
-        <div class="dialog-body">
-            <i v-if="iconCls" :class="iconCls"/>
+        <div style="display: flex; align-items: flex-start; gap: 1rem">
+            <component :is="icon" v-if="icon" style="flex-shrink: 0; width: 2rem; height: 2rem"/>
 
-            <div>{{ message }}</div>
+            <div style="flex: 1; white-space: pre-line">
+                {{ message }}
+            </div>
         </div>
 
         <template #footer>
-            <Button :label="cancelText" severity="secondary" @click="close(false)"/>
+            <Button class="min-w-30" :label="cancelText" severity="secondary" @click="close(false)"/>
 
-            <Button autofocus :label="okText" @click="close(true)"/>
+            <Button autofocus class="min-w-30" :label="okText" @click="close(true)"/>
         </template>
     </Dialog>
 </template>
 
 <script>
+import QuestionCircleIcon from "@primeicons/vue/question-circle";
+
 export default {
     "props": {
         "title": {
@@ -29,9 +33,9 @@ export default {
             "type": String,
             "default": "",
         },
-        "iconCls": {
-            "type": String,
-            "default": "fa-solid fa-circle-question",
+        "icon": {
+            "type": [ Object, Function ],
+            "default": () => QuestionCircleIcon,
         },
         "okText": {
             "type": String,
