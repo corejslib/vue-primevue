@@ -2,7 +2,7 @@
     <Dialog v-model:visible="visible" :draggable="false" :header="title" modal :style="style" @afterHide="onAfterHide">
         <div>{{ message }}</div>
 
-        <InputText v-model="value" autofocus fluid style="margin-top: 12px" @keydown.enter="close(value)"/>
+        <InputText v-model="value" autofocus class="mt-3" fluid @keydown.enter="close(value)"/>
 
         <template #footer>
             <Button class="min-w-30" :label="cancelText" severity="secondary" @click="close(null)"/>
