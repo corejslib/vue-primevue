@@ -1,5 +1,31 @@
 # Changelog
 
+### v0.1.18 (2027-01-02)
+
+**New features**:
+
+- \[MINOR] feat: add authentication dialog (● [eb99bca](https://github.com/corejslib/vue-primevue/commit/eb99bca); 👬 zdm)
+
+- \[MINOR] feat: add icons to page and alert controls (● [2e4f638](https://github.com/corejslib/vue-primevue/commit/2e4f638); 👬 zdm)
+
+- \[MINOR] feat: support customizable alert dialog icons (● [2b948f6](https://github.com/corejslib/vue-primevue/commit/2b948f6); 👬 zdm)
+
+- \[MINOR] feat: update dialog layouts and confirmation icon (● [6033e49](https://github.com/corejslib/vue-primevue/commit/6033e49); 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: fix webpack config (● [5a9c1ce](https://github.com/corejslib/vue-primevue/commit/5a9c1ce); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: migrate viewport styles to utility classes (● [6003165](https://github.com/corejslib/vue-primevue/commit/6003165); 👬 zdm)
+
+- \[PATCH] refactor: replace dialog styles with utility classes (● [de7c2a9](https://github.com/corejslib/vue-primevue/commit/de7c2a9); 👬 zdm)
+
+- \[PATCH] refactor: replace inline prompt input spacing with utility class (● [742b801](https://github.com/corejslib/vue-primevue/commit/742b801); 👬 zdm)
+
+Compare with the previous release: [v0.1.17...v0.1.18](https://github.com/corejslib/vue-primevue/compare/v0.1.17...v0.1.18)
+
 ### v0.1.17 (2026-12-31)
 
 **Code refactoring**:
